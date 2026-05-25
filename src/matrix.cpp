@@ -243,6 +243,19 @@ Matrix Matrix::cuda_matmul_tiled(const Matrix& a, const Matrix& b) {
     return c;
 }
 
+Matrix Matrix::cuda_matmul_tiled(const Matrix& a, const Matrix& b) {
+    check_both_cuda(a, b);
+    check_compatible_shapes(a, b);
+
+    Matrix c(a.rows(), b.cols(), Device::CUDA);
+
+    launch_cuda_matmul_tiled_coarse(a.data_, a.rows(), a.cols(), b.data_, b.rows(), b.cols(), c.data_);
+    check_cuda(cudaGetLastError());
+    check_cuda(cudaDeviceSynchronize());
+
+    return c;
+}
+
 void Matrix::print() const {
     check_on_cpu();
 

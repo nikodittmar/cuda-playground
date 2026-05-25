@@ -47,6 +47,7 @@ public:
     static Matrix cpu_matmul(const Matrix& a, const Matrix& b);
     static Matrix cuda_matmul_naive(const Matrix& a, const Matrix& b);
     static Matrix cuda_matmul_tiled(const Matrix& a, const Matrix& b);
+    static Matrix cuda_matmul_tiled_coarse(const Matrix& a, const Matrix& b);
 
     std::size_t size() const {
         return size_;
