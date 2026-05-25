@@ -243,7 +243,7 @@ Matrix Matrix::cuda_matmul_tiled(const Matrix& a, const Matrix& b) {
     return c;
 }
 
-Matrix Matrix::cuda_matmul_tiled(const Matrix& a, const Matrix& b) {
+Matrix Matrix::cuda_matmul_tiled_coarse(const Matrix& a, const Matrix& b) {
     check_both_cuda(a, b);
     check_compatible_shapes(a, b);
 
